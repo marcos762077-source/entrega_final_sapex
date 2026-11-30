@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — Resíduo</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="brand-mark">12</span> Resíduo</a>
+    <nav class="main-nav"><ul>
+      <li><a href="dashboard.html" class="active">Painel</a></li>
+      <li><a href="consultor-ia.html">Consultor de IA</a></li>
+      <li><a href="index.html#tecnologia">Sobre a plataforma</a></li>
+    </ul></nav>
+    <div class="header-cta">
+      <span style="font-size:14px; font-weight:600;">Padaria Boa Vista</span>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sair</a>
+    </div>
+  </div>
+</header>
+
+<div class="dash-shell">
+  <aside class="dash-side">
+    <div class="side-label">Visão geral</div>
+    <nav class="dash-nav">
+      <a href="#" class="active">Painel</a>
+      <a href="#registro">Registrar consumo</a>
+      <a href="#metas">Metas</a>
+      <a href="#recomendacoes">Recomendações IA</a>
+      <a href="consultor-ia.html">Consultor de IA</a>
+    </nav>
+    <div class="side-label">Conta</div>
+    <nav class="dash-nav">
+      <a href="cadastro.html">Dados da empresa</a>
+      <a href="login.html">Sair</a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1>Painel de consumo</h1>
+        <p class="sub">Padaria Boa Vista · Pequeno porte · Setor alimentício — dados de agosto/2026</p>
+      </div>
+      <a href="#registro" class="btn btn-accent btn-sm">+ Registrar consumo</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Água (m³)</div>
+        <div class="kpi-value">38,2</div>
+        <div class="kpi-delta down">↓ 12% vs. mês anterior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Energia (kWh)</div>
+        <div class="kpi-value">1.240</div>
+        <div class="kpi-delta up">↑ 6% vs. mês anterior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Resíduos (kg)</div>
+        <div class="kpi-value">96</div>
+        <div class="kpi-delta down">↓ 4% vs. mês anterior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Índice de desperdício</div>
+        <div class="kpi-value">Médio</div>
+        <div class="kpi-delta down">↓ desde o cadastro</div>
+      </div>
+    </div>
+
+    <div class="dash-grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Consumo mensal por recurso</h3>
+          <div class="tabs">
+            <button class="active" data-range="6m">6 meses</button>
+            <button data-range="12m">12 meses</button>
+          </div>
+        </div>
+        <canvas id="consumoChart" height="260"></canvas>
+      </div>
+
+      <div class="panel" id="metas">
+        <div class="panel-head"><h3>Metas de sustentabilidade</h3></div>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;"><span>Reduzir água em 15%</span><span style="font-family:var(--font-mono); color:var(--muted);">64%</span></div>
+          <div class="goal-bar"><span style="width:64%;"></span></div>
+        </div>
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;"><span>Reduzir energia em 10%</span><span style="font-family:var(--font-mono); color:var(--muted);">32%</span></div>
+          <div class="goal-bar"><span style="width:32%;"></span></div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:13.5px;"><span>Reduzir resíduos em 20%</span><span style="font-family:var(--font-mono); color:var(--muted);">80%</span></div>
+          <div class="goal-bar"><span style="width:80%;"></span></div>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" style="margin-top:14px; width:100%;">+ Definir nova meta</button>
+      </div>
+    </div>
+
+    <div class="dash-grid-2">
+      <div class="panel" id="registro">
+        <div class="panel-head"><h3>Últimos registros de consumo</h3></div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Data</th><th>Recurso</th><th>Quantidade</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>12/08/2026</td><td>Energia elétrica</td><td>41 kWh</td><td><span class="badge warn">Acima da média</span></td></tr>
+            <tr><td>11/08/2026</td><td>Água</td><td>1,2 m³</td><td><span class="badge ok">Dentro da meta</span></td></tr>
+            <tr><td>10/08/2026</td><td>Resíduos orgânicos</td><td>3,4 kg</td><td><span class="badge ok">Dentro da meta</span></td></tr>
+            <tr><td>09/08/2026</td><td>Energia elétrica</td><td>52 kWh</td><td><span class="badge risk">Acima do limite</span></td></tr>
+            <tr><td>08/08/2026</td><td>Matéria-prima (farinha)</td><td>28 kg</td><td><span class="badge ok">Dentro da meta</span></td></tr>
+          </tbody>
+        </table>
+
+        <form id="registroForm" style="margin-top:24px; border-top:1px solid var(--line); padding-top:22px;">
+          <div class="field-row">
+            <div class="field" id="f-recurso">
+              <label for="recurso">Recurso</label>
+              <select id="recurso" name="recurso">
+                <option value="">Selecione</option>
+                <option value="agua">Água</option>
+                <option value="energia">Energia elétrica</option>
+                <option value="materia_prima">Matéria-prima</option>
+                <option value="residuo">Resíduo gerado</option>
+              </select>
+              <div class="error-msg">Selecione um recurso.</div>
+            </div>
+            <div class="field" id="f-quantidade">
+              <label for="quantidade">Quantidade</label>
+              <input type="number" step="0.01" min="0" id="quantidade" name="quantidade" placeholder="Ex.: 12.5">
+              <div class="error-msg">Informe uma quantidade válida.</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Salvar registro</button>
+        </form>
+      </div>
+
+      <div class="panel" id="recomendacoes">
+        <div class="panel-head"><h3>Recomendações da IA</h3></div>
+        <div class="reco-item">
+          <div class="reco-icon">⚡</div>
+          <div><h4>Pico de energia às terças-feiras</h4><p>O consumo de energia sobe 18% nas terças. Avalie escalonar o uso de equipamentos de maior potência.</p></div>
+        </div>
+        <div class="reco-item">
+          <div class="reco-icon">💧</div>
+          <div><h4>Água acima do padrão do setor</h4><p>Seu consumo de água por unidade produzida está 9% acima da média de empresas do setor alimentício.</p></div>
+        </div>
+        <div class="reco-item">
+          <div class="reco-icon">🗑️</div>
+          <div><h4>Resíduos orgânicos reaproveitáveis</h4><p>29% dos resíduos registrados são orgânicos. Cooperativas de compostagem próximas podem reduzir o descarte.</p></div>
+        </div>
+        <a href="consultor-ia.html" class="btn btn-ghost btn-sm" style="margin-top:18px; width:100%;">Gerar plano de ação completo com IA →</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

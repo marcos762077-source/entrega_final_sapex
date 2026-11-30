@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Resíduo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="brand-mark">12</span> Resíduo</a>
+    <nav class="main-nav"><ul>
+      <li><a href="index.html#problema">O problema</a></li>
+      <li><a href="index.html#solucao">Como funciona</a></li>
+      <li><a href="index.html#tecnologia">Tecnologia</a></li>
+    </ul></nav>
+    <div class="header-cta">
+      <a href="cadastro.html" class="btn btn-accent btn-sm">Cadastrar empresa</a>
+    </div>
+  </div>
+</header>
+
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="ghost-numeral">12</div>
+    <p class="eyebrow" style="color:var(--mustard-bright);">Acesso à plataforma</p>
+    <div>
+      <h2 style="font-size:32px; max-width:14ch; margin-bottom:16px;">Seus indicadores estão exatamente onde você deixou.</h2>
+      <p style="color:var(--muted-light); max-width:36ch; font-size:14.5px;">Entre para ver o consumo do mês, as metas em andamento e as recomendações mais recentes da IA da plataforma.</p>
+    </div>
+    <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--muted-light);">Dados protegidos conforme a LGPD.</div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <h1>Entrar</h1>
+      <p class="sub">Acesse o painel de gestão da sua empresa.</p>
+
+      <div class="form-alert err" id="formError">E-mail ou senha incorretos.</div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="f-email">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="contato@suaempresa.com.br">
+          <div class="error-msg">Informe um e-mail válido.</div>
+        </div>
+        <div class="field" id="f-senha">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" placeholder="Sua senha">
+          <div class="error-msg">Informe sua senha.</div>
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">Entrar</button>
+        <p class="form-footnote">Ainda não tem conta? <a href="cadastro.html" style="color:var(--mustard); font-weight:600;">Cadastrar empresa</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

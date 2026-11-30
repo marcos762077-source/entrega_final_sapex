@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultor de IA — Resíduo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="brand-mark">12</span> Resíduo</a>
+    <nav class="main-nav"><ul>
+      <li><a href="dashboard.html">Painel</a></li>
+      <li><a href="consultor-ia.html" class="active">Consultor de IA</a></li>
+      <li><a href="index.html#tecnologia">Sobre a plataforma</a></li>
+    </ul></nav>
+    <div class="header-cta">
+      <span style="font-size:14px; font-weight:600;">Padaria Boa Vista</span>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sair</a>
+    </div>
+  </div>
+</header>
+
+<div class="dash-shell">
+  <aside class="dash-side">
+    <div class="side-label">Visão geral</div>
+    <nav class="dash-nav">
+      <a href="dashboard.html">Painel</a>
+      <a href="dashboard.html#metas">Metas</a>
+      <a href="consultor-ia.html" class="active">Consultor de IA</a>
+    </nav>
+    <div class="side-label">Conta</div>
+    <nav class="dash-nav">
+      <a href="cadastro.html">Dados da empresa</a>
+      <a href="login.html">Sair</a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <h1>Consultor de sustentabilidade (IA)</h1>
+        <p class="sub">Preencha os dados da empresa e receba um plano de ação em três partes: diagnóstico, ações de curto prazo e investimentos futuros.</p>
+      </div>
+    </div>
+
+    <div class="dash-grid-2">
+      <div class="panel">
+        <div class="panel-head"><h3>Dados para análise</h3></div>
+
+        <div class="form-alert err" id="iaError"></div>
+
+        <form id="iaForm" novalidate>
+          <div class="field-row">
+            <div class="field" id="f-consumo_agua">
+              <label for="consumo_agua">Consumo de água (m³/mês)</label>
+              <input type="number" step="0.01" min="0" id="consumo_agua" name="consumo_agua" placeholder="Ex.: 38.2">
+              <div class="error-msg">Informe um valor válido.</div>
+            </div>
+            <div class="field" id="f-consumo_energia">
+              <label for="consumo_energia">Gasto de energia (kWh/mês)</label>
+              <input type="number" step="0.01" min="0" id="consumo_energia" name="consumo_energia" placeholder="Ex.: 1240">
+              <div class="error-msg">Informe um valor válido.</div>
+            </div>
+          </div>
+
+          <div class="field" id="f-num_funcionarios">
+            <label for="num_funcionarios">Número de funcionários</label>
+            <input type="number" step="1" min="0" id="num_funcionarios" name="num_funcionarios" placeholder="Ex.: 12">
+            <div class="error-msg">Informe um número válido.</div>
+          </div>
+
+          <div class="field" id="f-recursos_utilizados">
+            <label for="recursos_utilizados">Principais recursos/insumos utilizados</label>
+            <textarea id="recursos_utilizados" name="recursos_utilizados" rows="2" placeholder="Ex.: farinha, embalagens plásticas, gás de cozinha"></textarea>
+            <div class="error-msg">Descreva os principais recursos utilizados.</div>
+          </div>
+
+          <div class="field" id="f-infraestrutura">
+            <label for="infraestrutura">Infraestrutura (instalações, equipamentos, processos)</label>
+            <textarea id="infraestrutura" name="infraestrutura" rows="2" placeholder="Ex.: um forno industrial, câmara fria, 2 turnos de produção"></textarea>
+            <div class="error-msg">Descreva a infraestrutura da empresa.</div>
+          </div>
+
+          <div class="field" id="f-objetivo">
+            <label for="objetivo">Objetivo da empresa</label>
+            <select id="objetivo" name="objetivo">
+              <option value="">Selecione</option>
+              <option value="Reduzir custos operacionais">Reduzir custos operacionais</option>
+              <option value="Reduzir consumo de água e energia">Reduzir consumo de água e energia</option>
+              <option value="Reduzir geração de resíduos">Reduzir geração de resíduos</option>
+              <option value="Obter certificação de sustentabilidade">Obter certificação de sustentabilidade</option>
+              <option value="Expandir a produção de forma sustentável">Expandir a produção de forma sustentável</option>
+            </select>
+            <div class="error-msg">Selecione o objetivo da empresa.</div>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-block" id="iaSubmitBtn">Gerar plano de ação</button>
+          <p class="form-footnote">A análise é gerada por um modelo de IA a partir apenas dos campos acima — nenhum texto livre é enviado.</p>
+        </form>
+      </div>
+
+      <div class="panel" id="iaResultPanel">
+        <div class="panel-head"><h3>Plano de ação</h3></div>
+        <div id="iaPlaceholder" style="color:var(--muted); font-size:14.5px;">
+          Preencha o formulário ao lado e clique em <strong>Gerar plano de ação</strong> para ver aqui o diagnóstico da IA, as ações de curto prazo e os investimentos futuros recomendados.
+        </div>
+        <div id="iaResult" style="display:none;">
+          <div class="ia-block ia-diagnostico">
+            <div class="ia-block-label">Diagnóstico</div>
+            <p id="iaDiagnostico"></p>
+          </div>
+          <div class="ia-block ia-curto-prazo">
+            <div class="ia-block-label">Sugestões de curto prazo</div>
+            <ul id="iaCurtoPrazo" class="ia-list"></ul>
+          </div>
+          <div class="ia-block ia-investimentos">
+            <div class="ia-block-label">Investimentos futuros</div>
+            <ul id="iaInvestimentos" class="ia-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/consultor.js"></script>
+</body>
+</html>

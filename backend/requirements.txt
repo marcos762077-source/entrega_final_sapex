@@ -1,0 +1,11 @@
+Flask==3.0.3
+Flask-Cors==4.0.1
+mysql-connector-python==8.4.0
+python-dotenv==1.0.1
+Werkzeug==3.0.3
+PyJWT==2.9.0
+
+# Consultor de IA (item 6.3) — instale apenas o pacote do provedor escolhido
+# em IA_PROVIDER (ver .env.example); manter os dois é seguro também.
+openai==1.51.0
+google-generativeai==0.8.3
