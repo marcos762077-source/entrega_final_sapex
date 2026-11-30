@@ -78,7 +78,7 @@ Acesse `http://localhost:8080`.
 > as páginas de cadastro/login exibem a mensagem de erro de conexão, mas o
 > restante do site (landing e painel com dados de exemplo) funciona normalmente.
 
-## O que já está pronto (base)
+## O que a plataforma possui
 
 - **Landing page** com todas as seções do pré-projeto: problema de pesquisa,
   objetivos, metodologia (linha do tempo dos 6 passos) e tecnologias.
@@ -119,14 +119,3 @@ Acesse `http://localhost:8080`.
   `consultor.js` consome e renderiza em três blocos distintos no site.
 - **Histórico**: cada análise gerada é salva na tabela `analises_ia`,
   disponível em `GET /api/ia/analises`.
-
-## Próximos passos sugeridos
-
-- Conectar o `dashboard.html` ao endpoint real `GET /api/dashboard` (hoje usa
-  dados de exemplo em `dashboard.js` para ilustrar a interface).
-- Treinar e integrar um modelo de ML em `recomendacoes.py` usando o histórico
-  real de consumo das empresas piloto.
-- Exibir o histórico de `GET /api/ia/analises` em uma aba do Consultor de IA.
-- Página de configuração de metas completa (o painel já tem o `POST /api/metas`
-  pronto no back-end).
-- Testes automatizados e política de privacidade/termos alinhados à LGPD.
